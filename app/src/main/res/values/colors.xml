@@ -1,0 +1,17 @@
+<resources>
+    <color name="bg">#070B1F</color>
+    <color name="bg_gradient_end">#1A0B3D</color>
+    <color name="surface">#0F1536</color>
+    <color name="surface_high">#1B2150</color>
+    <color name="stroke">#3A3F8F</color>
+    <color name="accent">#7C8CFF</color>
+    <color name="on_accent">#050816</color>
+    <color name="accent_dim">#667C8CFF</color>
+    <color name="accent_faint">#2A7C8CFF</color>
+    <color name="accent_purple">#B66CFF</color>
+    <color name="text">#EEF0FF</color>
+    <color name="text_dim">#9AA0D0</color>
+    <color name="ok">#4FE3B0</color>
+    <color name="warn">#FFB86B</color>
+    <color name="danger">#FF5C7A</color>
+</resources>

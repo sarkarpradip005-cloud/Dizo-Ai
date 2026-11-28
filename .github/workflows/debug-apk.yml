@@ -1,0 +1,51 @@
+name: Build DIZO AI debug APK
+
+# Runs on every push, and on demand from the Actions tab (works from a phone browser).
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: debug-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # The speech library (sherpa-onnx) is downloaded by Gradle on the first build and cached afterwards.
+      - name: Cache sherpa-onnx
+        uses: actions/cache@v4
+        with:
+          path: app/libs/*.aar
+          key: sherpa-onnx-${{ hashFiles('app/build.gradle.kts') }}
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Build debug APK
+        env:
+          # Optional repository secret, only needed for Gmail sign-in. Looks like 1234-abc.apps.googleusercontent.com
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DIZO-AI-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
